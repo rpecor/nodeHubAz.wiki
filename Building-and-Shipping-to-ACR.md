@@ -17,4 +17,4 @@ Moving on, lets inspect the parameters:
           password: ${{ secrets.REGISTRY_PASSWORD }}
 ```
 
-These are used in the custom action-- but where do they come from? In the settings tab of a repository, there is a secrets section. 
+These are used in the custom action-- but where do they come from? In the settings tab of a repository, there is a secrets section where you can add an encrypted secret to the repository. See [here](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository) for an example. I am using basic repository secrets for this exercise. To reference the secret in your actions, you use the fun syntax as seen above: `${{ secrets.REGISTRY_PASSWORD }}`
