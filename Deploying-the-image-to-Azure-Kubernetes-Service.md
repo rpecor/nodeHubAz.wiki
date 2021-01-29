@@ -31,7 +31,7 @@ Next up is to create our image pull secret in the Kubernetes cluster. This allow
 ```
 You'll see were are using the previously created secrets and our shared environment variables to keep naming consistent. I am forcing this secret to update each time, which isn't really necessary. Once this step completes successfully you'll be ready to pull your image from ACR.
 
-Now that we are prepped with a namespace and pull secret, we can deploy our image. The final step starts at line 70 and requires a number of parameters. Most importantly the manifest files, which describe our deployment and service in Kubernetes.
+Now that we are prepped with a namespace and pull secret, we can deploy our image. The final step starts at line 70 and requires a number of parameters. Most importantly the [manifest files](https://github.com/rpecor/nodeHubAz/tree/main/manifests), which describe our deployment and service in Kubernetes.
 ```
      - uses: azure/k8s-deploy@v1
         with:
@@ -45,3 +45,10 @@ Now that we are prepped with a namespace and pull secret, we can deploy our imag
           namespace: ${{ env.NAMESPACE }}
 
 ```
+There are lots of [inputs](https://github.com/Azure/k8s-deploy#action-inputs) for this action. I am simply using what is required. A cool additional feature is that you can define a deployment strategy and traffic splits with only a few additional lines. In many workflows or deployments, you'll need to do more complicated deployment and services manifests. I plan on implementing the Azure/k8s-bake action here instead of deploying hardcoded files. 
+
+After this step completes you'll have the image deployed. You can check the pods in your cluster and see it running:
+`kubectl get pods -n nodehubinit`
+
+I can also visit my hello world site at the external IP from my service. Grab that address:
+`kubectl get service -n nodehubinit`
