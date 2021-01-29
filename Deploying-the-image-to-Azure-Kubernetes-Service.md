@@ -52,3 +52,5 @@ After this step completes you'll have the image deployed. You can check the pods
 
 I can also visit my hello world site at the external IP from my service. Grab that address:
 `kubectl get service -n nodehubinit`
+
+### That just about wraps it up. As you can see, it's pretty simple and quick to get things rolling. I'll try to put together another page with some infrastructure related information to tie it all together.
