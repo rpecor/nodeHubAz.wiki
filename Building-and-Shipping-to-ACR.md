@@ -1,4 +1,4 @@
-I considered using Github Container Registry, but for our purposes using Azure Container Registry seemed more in line with what a customer may want. It also gives much more control over just about everything. It could represent a cost savings however, so looking into it more will be a future consideration.
+I considered using Github Container Registry, but for our purposes using Azure Container Registry seemed more in line with what a customer may want. It also gives much more control over just about everything. Github Container Registry could represent a cost savings however, so looking into it further is a future consideration.
 
 The meat of this section begins at [line 38](https://github.com/rpecor/nodeHubAz/blob/main/.github/workflows/docker.yml#L38) and extends 11 lines.
 
