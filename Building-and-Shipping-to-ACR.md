@@ -28,4 +28,4 @@ The next key block is the building and pushing to ACR now that we are authentica
 ```
 You'll notice that our step initiation here is different from the prior step, instead of using a "uses" statement to pull in and run a custom action we are going to "run" some commands ourselves. The commands that follow should look familiar if you are a Docker user, a basic build of my [Dockerfile](https://github.com/rpecor/nodeHubAz/blob/main/Dockerfile) and push. The `${{ env.REGISTRY_NAME }}` is another variable we are able to use in our actions, [starting at line 18](https://github.com/rpecor/nodeHubAz/blob/dc0c44e2c562d02eee1ac12c647646e5c4c65b95/.github/workflows/docker.yml#L18), you'll see I define a few variables to be used throughout the action. The syntax is similar to referencing secrets.
 
-That just about wraps it up. As you can see, it's pretty simple and very fast. I'll try to put together another page with some infrastructure related information to tie it all together. 
+Next step is to [get this image to AKS](https://github.com/rpecor/nodeHubAz/wiki/Deploying-the-image-to-Azure-Kubernetes-Service)! 
