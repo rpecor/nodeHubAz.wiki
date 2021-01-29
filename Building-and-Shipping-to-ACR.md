@@ -18,3 +18,13 @@ Moving on, lets inspect the parameters:
 ```
 
 These are used in the custom action-- but where do they come from? In the settings tab of a repository, there is a secrets section where you can add an encrypted secret to the repository. See [here](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository) for an example. I am using basic repository secrets for this exercise. To reference the secret in your actions, you use the fun syntax as seen above: `${{ secrets.REGISTRY_PASSWORD }}`
+
+The next key block is the building and pushing to ACR now that we are authenticated in the build agent. Inspect the next step below:
+
+```
+     - run: |
+          docker build . -t ${{ env.REGISTRY_NAME }}.azurecr.io/${{ env.APP_NAME }}:${{ github.sha }}
+          docker push ${{ env.REGISTRY_NAME }}.azurecr.io/${{ env.APP_NAME }}:${{ github.sha }}
+```
+You'll notice that our step initiation here is different from the prior step, instead of using a "uses" statement to pull in and run a custom action we are going to "run" some commands ourselves. The commands that follow should look familiar if you are a Docker user, a basic build and push. The `${{ env.REGISTRY_NAME }}` is another variable we are able to use in our actions, [starting at line 18](https://github.com/rpecor/nodeHubAz/blob/dc0c44e2c562d02eee1ac12c647646e5c4c65b95/.github/workflows/docker.yml#L18), you'll see I define a few variables to be used throughout the action. The syntax is similar to referencing secrets.
+
