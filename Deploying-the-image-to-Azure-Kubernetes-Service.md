@@ -13,7 +13,7 @@ In this case we are using another Azure action. It takes in a few parameters-- t
 
 Moving on:
 ```
-- run: |
+     - run: |
           kubectl create namespace ${{ env.NAMESPACE }} --dry-run -o json | kubectl apply -f -
 ```
 This is not a lesson in kubectl, but as you can see we are now authenticated and can use "run" as a step to perform commands.
@@ -28,4 +28,20 @@ Next up is to create our image pull secret in the Kubernetes cluster. This allow
           secret-name: ${{ env.SECRET }}
           namespace: ${{ env.NAMESPACE }}
           force: true
+```
+You'll see were are using the previously created secrets and our shared environment variables to keep naming consistent. I am forcing this secret to update each time, which isn't really necessary. Once this step completes successfully you'll be ready to pull your image from ACR.
+
+Now that we are prepped with a namespace and pull secret, we can deploy our image. The final step starts at line 70 and requires a number of parameters. Most importantly the manifest files, which describe our deployment and service in Kubernetes.
+```
+     - uses: azure/k8s-deploy@v1
+        with:
+          manifests: |
+            manifests/deployment.yml
+            manifests/service.yml
+          images: |
+            ${{ env.REGISTRY_NAME }}.azurecr.io/${{ env.APP_NAME }}:${{ github.sha }}
+          imagepullsecrets: |
+            ${{ env.SECRET }}
+          namespace: ${{ env.NAMESPACE }}
+
 ```
