@@ -16,7 +16,7 @@ Moving on:
      - run: |
           kubectl create namespace ${{ env.NAMESPACE }} --dry-run -o json | kubectl apply -f -
 ```
-This is not a lesson in kubectl, but as you can see we are now authenticated and can use "run" as a step to perform commands.
+This is not a lesson in kubectl, but as you can see we are now authenticated and can use "run" as a step to perform commands, in this case we are creating the namespace that will be used for all of our kubernetes resources.
 
 Next up is to create our image pull secret in the Kubernetes cluster. This allows us to pull images from our Container Registry. Luckily, there is an action I took advantage of which makes the process easy. The step looks like: 
 ```
